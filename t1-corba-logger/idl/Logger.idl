@@ -1,0 +1,30 @@
+// ==========================================
+// Trabalho T1 - Programação Distribuída (PUCPR)
+// Membros do Grupo:
+// - Ana Caetano Bento
+// - Deborah Santos Lizardo
+// ==========================================
+
+enum Severidade
+{
+    DEBUG,
+    WARNING,
+    ERROR,
+    CRITICAL
+};
+
+exception SeveridadeNaoEncontrada {};
+
+interface Logger
+{
+    oneway void log(
+        in Severidade severidade,
+        in string endereco,
+        in unsigned short pid,
+        in long hora,
+        in string msg
+    );
+
+    string locate(in Severidade s)
+        raises (SeveridadeNaoEncontrada);
+};
